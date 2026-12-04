@@ -1,10 +1,7 @@
-
 package id.ac.polinema.pbl;
 
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -54,7 +51,7 @@ public class LoginFrame extends JFrame {
 
         // Pesan error username
         lblErrorUsername = new JLabel("");
-        lblErrorUsername.setBounds(40, 160, 300, 18);
+        lblErrorUsername.setBounds(40, 160, 320, 18);
         lblErrorUsername.setForeground(Color.RED);
         lblErrorUsername.setFont(new Font("Arial", Font.PLAIN, 11));
         add(lblErrorUsername);
@@ -70,26 +67,21 @@ public class LoginFrame extends JFrame {
 
         // Pesan error password
         lblErrorPassword = new JLabel("");
-        lblErrorPassword.setBounds(40, 235, 300, 18);
+        lblErrorPassword.setBounds(40, 235, 320, 18);
         lblErrorPassword.setForeground(Color.RED);
         lblErrorPassword.setFont(new Font("Arial", Font.PLAIN, 11));
         add(lblErrorPassword);
 
-        // KeyAdapter untuk username
-        txtUsername.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyReleased(KeyEvent e) {
-                lblErrorUsername.setText("");
-            }
-        });
+        // Validasi langsung saat mengetik
+        Validator.pasangLive(lblErrorUsername,
+                () -> txtUsername.getText(),
+                teks -> Validator.username(teks),
+                txtUsername);
 
-        // KeyAdapter untuk password
-        txtPassword.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyReleased(KeyEvent e) {
-                lblErrorPassword.setText("");
-            }
-        });
+        Validator.pasangLive(lblErrorPassword,
+                () -> new String(txtPassword.getPassword()),
+                teks -> Validator.password(teks),
+                txtPassword);
 
         // Checkbox untuk menampilkan password
         JCheckBox chkLihat = new JCheckBox("Tampilkan password");
@@ -147,9 +139,9 @@ public class LoginFrame extends JFrame {
         add(btnDaftar);
     }
 
-    // Getter
+    // Getter (tanpa trim, agar spasi ikut terdeteksi oleh validasi)
     public String getUsername() {
-        return txtUsername.getText().trim();
+        return txtUsername.getText();
     }
 
     public String getPassword() {

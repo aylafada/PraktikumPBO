@@ -1,4 +1,3 @@
-
 package id.ac.polinema.pbl;
 
 import java.awt.event.ActionEvent;
@@ -27,15 +26,14 @@ public class LoginAction implements ActionListener {
             // Hapus pesan error sebelumnya
             frame.clearError();
 
-            // Validasi username kosong
-            if (username.isEmpty()) {
-                frame.setErrorUsername("Username harus diisi!");
-                return;
-            }
+            // Validasi format username dan password
+            String errUsername = Validator.username(username);
+            String errPassword = Validator.password(password);
 
-            // Validasi password kosong
-            if (password.isEmpty()) {
-                frame.setErrorPassword("Password harus diisi!");
+            frame.setErrorUsername(errUsername);
+            frame.setErrorPassword(errPassword);
+
+            if (!errUsername.isEmpty() || !errPassword.isEmpty()) {
                 return;
             }
 
