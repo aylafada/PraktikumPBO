@@ -1,3 +1,4 @@
+
 package id.ac.polinema.pbl;
 
 import java.awt.event.ActionEvent;
@@ -14,21 +15,57 @@ public class LoginAction implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+
         String cmd = e.getActionCommand();
 
         if (cmd.equals("LOGIN")) {
-            // validator sederhana, sama seperti di jobsheet
-            if (frame.getUsername().isEmpty() || frame.getPassword().isEmpty()) {
-                JOptionPane.showMessageDialog(frame, "Username dan Password harus diisi!");
+
+            String username = frame.getUsername();
+            String password = frame.getPassword();
+            String role = frame.getRole();
+
+            // Hapus pesan error sebelumnya
+            frame.clearError();
+
+            // Validasi username kosong
+            if (username.isEmpty()) {
+                frame.setErrorUsername("Username harus diisi!");
                 return;
             }
-            JOptionPane.showMessageDialog(frame,
-                    "Login berhasil sebagai " + frame.getRole()
-                            + " (" + frame.getUsername() + ")");
+
+            // Validasi password kosong
+            if (password.isEmpty()) {
+                frame.setErrorPassword("Password harus diisi!");
+                return;
+            }
+
+            // Validasi username tidak ditemukan
+            if (!DataAkun.cekUsername(username)) {
+                frame.setErrorUsername("Username tidak ditemukan!");
+                return;
+            }
+
+            // Validasi password dan role
+            if (DataAkun.cekLogin(username, password, role)) {
+
+                JOptionPane.showMessageDialog(frame,
+                        "Login berhasil sebagai " + role
+                                + " (" + username + ")");
+
+            } else {
+
+                frame.setErrorPassword(
+                        "Password atau Role yang dimasukkan salah!");
+            }
+
         } else if (cmd.equals("GUEST")) {
+
             JOptionPane.showMessageDialog(frame, "Masuk sebagai Tamu");
+
         } else if (cmd.equals("REGISTER")) {
-            JOptionPane.showMessageDialog(frame, "Halaman daftar menyusul");
+
+            RegisterFrame daftar = new RegisterFrame();
+            daftar.setVisible(true);
         }
     }
 }
